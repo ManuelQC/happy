@@ -166,106 +166,11 @@ HTML
 </head>
 <body>
     <main class="contenedor-form">
-        <span class="badge">🎄 Estudio de Saludos Navideños</span>
-        <h1>Personaliza tu Tarjeta</h1>
-        <p class="sub">Elige el tipo de mensaje, el estilo del fondo y genera tu tarjeta animada.</p>
+        <span class="badge">🎄Saludos </span> 
 
-        <form action="saludo.html" method="GET" class="form-grid" id="formSaludo">
-            <div class="fila-2">
-                <div>
-                    <label for="para">¿Para quién es el saludo?</label>
-                    <input type="text" id="para" name="para" value="Juan Manuel" maxlength="45" placeholder="Ej. Juan Manuel" required>
-                </div>
-                <div>
-                    <label for="de">¿Quién envía el saludo? (opcional)</label>
-                    <input type="text" id="de" name="de" maxlength="45" placeholder="Ej. Familia Quispe">
-                </div>
-            </div>
-
-            <div>
-                <label for="tipo">Tipo de mensaje</label>
-                <select id="tipo" name="tipo" onchange="cambiarTipoMensaje(this.value)">
-                    <option value="familiar" selected>✨ Familiar y Cálido</option>
-                    <option value="amistad">🥂 Amistad y Gratitud</option>
-                    <option value="pareja">❤️ Amor y Cariño</option>
-                    <option value="corporativo">💼 Profesional / Clientes</option>
-                    <option value="intercambio">🎁 Amigo Invisible / Fiesta</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Estilo visual y fondo de la tarjeta</label>
-                <div class="selector-estilos">
-                    <label class="opcion-estilo">
-                        <input type="radio" name="estilo" value="noche" checked>
-                        <span>✨ Noche Dorada</span>
-                    </label>
-                    <label class="opcion-estilo">
-                        <input type="radio" name="estilo" value="bosque">
-                        <span>🌲 Bosque Festivo</span>
-                    </label>
-                    <label class="opcion-estilo">
-                        <input type="radio" name="estilo" value="rojo">
-                        <span>❤️ Rojo Clásico</span>
-                    </label>
-                    <label class="opcion-estilo">
-                        <input type="radio" name="estilo" value="festivo">
-                        <span>🎁 Verde Moderno</span>
-                    </label>
-                </div>
-            </div>
-
-            <div>
-                <label for="msg">Mensaje (puedes ajustarlo a tu gusto)</label>
-                <textarea id="msg" name="msg" rows="3" maxlength="190">Que esta Navidad llene tu hogar de paz, abrazos sinceros y momentos que hagan sonreír tu corazón.</textarea>
-            </div>
-
-            <button type="submit" class="btn-generar">✨ Generar Tarjeta Animada</button>
-        </form>
+         
     </main>
 
-    <script>
-        const mensajesPorTipo = {
-            familiar: "Que esta Navidad llene tu hogar de paz, abrazos sinceros y momentos que hagan sonreír tu corazón.",
-            amistad: "Gracias por hacer este año tan especial. Te deseo unas fiestas llenas de alegría y un Año Nuevo repleto de éxitos.",
-            pareja: "Contigo cada día es un regalo. Que la magia de la Navidad ilumine nuestros sueños y nos siga uniendo.",
-            corporativo: "Agradecemos su confianza durante este año. Les deseamos una Feliz Navidad y un próspero Año Nuevo lleno de logros.",
-            intercambio: "¡Llega la hora del brindis y los regalos! Que la suerte navideña traiga risas, sorpresas y mucha alegría."
-        };
-
-        const params = new URLSearchParams(window.location.search);
-        const paraParam = (params.get("para") || "").trim().slice(0, 45);
-        const deParam = (params.get("de") || "").trim().slice(0, 45);
-        const tipoParam = (params.get("tipo") || "").trim().toLowerCase();
-        const estiloParam = (params.get("estilo") || "").trim().toLowerCase();
-        const msgParam = (params.get("msg") || "").trim().slice(0, 190);
-
-        if (paraParam) document.getElementById("para").value = paraParam;
-        if (deParam) document.getElementById("de").value = deParam;
-
-        if (mensajesPorTipo[tipoParam]) {
-            document.getElementById("tipo").value = tipoParam;
-            document.getElementById("msg").value = mensajesPorTipo[tipoParam];
-        }
-
-        const radioEstilo = document.querySelector(`input[name="estilo"][value="${estiloParam}"]`);
-        if (radioEstilo) radioEstilo.checked = true;
-
-        if (msgParam) document.getElementById("msg").value = msgParam;
-
-        let mensajeEditadoManualmente = false;
-        document.getElementById("msg").addEventListener("input", () => {
-            mensajeEditadoManualmente = true;
-        });
-
-        function cambiarTipoMensaje(tipo) {
-            if (!mensajesPorTipo[tipo]) return;
-            const campoMsg = document.getElementById("msg");
-            if (!mensajeEditadoManualmente || campoMsg.value.trim() === "") {
-                campoMsg.value = mensajesPorTipo[tipo];
-                mensajeEditadoManualmente = false;
-            }
-        }
-    </script>
+    
 </body>
 </html>
